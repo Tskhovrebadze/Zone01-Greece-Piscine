@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASCII Art Generator</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        background-color:rgb(154, 154, 243);
+      }
+
+      .container {
+        width: 70%; /* Adjust the width of the form container */
+        max-width: 800px;
+        text-align: center;
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(76, 175, 225, 0.1);
+      }
+
+      h1 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+      }
+
+      input, select, button {
+        padding: 10px;
+        font-size: 1rem;
+        width: 100%;
+        max-width: 400px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+
+      .output-container {
+        margin-top: 30px;
+        background-color:rgb(98, 91, 231);
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        min-height: 300px; /* Ensures enough height for ASCII output */
+        overflow: auto;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        font-family: "Courier New", Courier, monospace;
+      }
+
+      pre {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>ASCII Art Generator</h1>
+
+      <!--Post form request-->
+      <form action="/ascii-art" method="POST">
+        <label for="text">Enter Text:</label>
+        <input type="text" id="text" name="text"/>
+
+        <label for="banner">Choose Banner:</label>
+        <select name="banner" id="banner">
+            <option value="" disabled selected>-- Select a Banner --</option>
+            <option value="shadow">Shadow</option>
+            <option value="standard">Standard</option>
+            <option value="thinkertoy">Thinkertoy</option>
+          </select>
+
+        <button type="submit">Generate ASCII Art</button>
+      </form>
+
+      <!-- Display generated ASCII art -->
+      {{if .}}
+        <div class="output-container">
+          <h2>Generated ASCII Art:</h2>
+          <pre>{{.Art}}</pre>
+        </div>
+      {{end}}
+    </div>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ASCII Art Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            background-color: rgb(154, 154, 243);
+            overflow: auto;
+            padding: 30px 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(76, 175, 225, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        textarea, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        .output-container {
+            margin-top: 30px;
+            background-color: rgb(98, 91, 231);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-height: 500px;
+            overflow-y: auto;
+            white-space: pre;
+            font-family: "Courier New", Courier, monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ASCII Art Generator</h1>
+        <form action="/ascii-art" method="post">
+            <label for="text">Enter Text:</label>
+            <textarea id="text" name="text" rows="5" placeholder="Write something... Use /n or \\n for new lines"></textarea>
+
+            <label for="banner">Choose Banner:</label>
+            <select id="banner" name="banner">
+                <option value="">-- Select a Banner --</option>
+                <option value="standard">Standard</option>
+                <option value="shadow">Shadow</option>
+                <option value="thinkertoy">Thinkertoy</option>
+            </select>
+
+            <button type="submit">Generate ASCII Art</button>
+        </form>
+
+        {{ if .Art }}
+        <div class="output-container">
+          {{ .Art }} 
+        </div>
+        {{ end }}
+    </div>
+</body>
+</html>
